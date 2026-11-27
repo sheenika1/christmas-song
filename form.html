@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Christmas Song Form | Jingles With Nik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{--plum:#5A2440;--deep:#241220;--gold:#C8A24E;--gold2:#D2AF5A;--cream:#F2E8D6;--brown:#3A2A2E;--terra:#A85A3C;--blush:#F6E4EA;--line:#e2d3b8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--brown);background:var(--cream);line-height:1.55}
+  h1,h2{font-family:'Playfair Display',Georgia,serif;color:var(--plum);margin:0;line-height:1.15}
+  .top{background:radial-gradient(ellipse at 60% 30%,#5A2440 0%,#3A1A2C 60%,#241220 100%);color:var(--cream);text-align:center;padding:48px 20px 64px}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+  .script{font-family:'Great Vibes',cursive;color:var(--gold2);font-size:42px;line-height:1;margin-top:12px}
+  .top h1{color:var(--cream);font-size:clamp(30px,5vw,46px);margin:6px 0 12px}
+  .top p{max-width:580px;margin:0 auto;color:#eadfcc}
+  .steps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+  .steps span{border:1px solid rgba(200,162,78,.55);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--gold2)}
+  main{max-width:780px;margin:-36px auto 0;padding:0 16px 60px}
+  .card{background:#fff;border-radius:20px;padding:28px;margin-bottom:20px;box-shadow:0 8px 24px rgba(90,36,64,.08)}
+  .card h2{font-size:24px;display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .card h2 .n{width:36px;height:36px;border-radius:50%;background:var(--plum);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 36px}
+  .hint{color:#6b5a5e;font-size:14px;margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .full{grid-column:1/-1}
+  label{display:block;font-weight:600;font-size:15px;color:var(--plum);margin-bottom:6px}
+  label .req{color:var(--terra)}
+  label small{font-weight:400;color:#7a686c}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--brown);background:#fffdf9;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+  textarea{min-height:110px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,162,78,.25)}
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+  .checks label{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--brown);background:#fffdf9;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:0;cursor:pointer;min-height:48px}
+  .checks input{width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:var(--plum);flex:0 0 20px}
+  .note{background:var(--blush);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--plum);margin-top:14px}
+  .err{color:#a3262f;font-size:13px;margin-top:4px;display:none}
+  .invalid{border-color:#a3262f}
+  .invalid + .err{display:block}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:600;font-size:17px;border:none;border-radius:999px;padding:15px 28px;cursor:pointer;text-decoration:none;min-height:52px}
+  .gold{background:var(--gold);color:var(--deep);box-shadow:0 8px 20px rgba(36,18,32,.2)}
+  .gold:hover{background:#d8b45e}
+  .plum{background:var(--plum);color:var(--cream)}
+  .plum:hover{background:#6b2d4d}
+  .outline{background:transparent;border:2px solid var(--plum);color:var(--plum)}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+  #review{display:none}
+  #summary{width:100%;min-height:360px;font-family:ui-monospace,Menlo,monospace;font-size:14px;background:#fffdf9}
+  .toast{display:none;margin-top:12px;background:#e9f3ea;color:#24543a;border-radius:10px;padding:10px 14px;font-weight:500}
+  .send-steps{margin:14px 0 0;padding-left:20px;color:#5c4a4e}
+  footer{text-align:center;color:#7a686c;font-size:14px;padding:0 20px 40px}
+  footer a{color:var(--plum)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="eyebrow">Jingles With Nik · Christmas Song</div>
+  <div class="script">Thank you!</div>
+  <h1>Let’s Write Your Family’s Song</h1>
+  <p>Your order is in. Fill this out in about 5–10 minutes, tap <b>Copy</b> or <b>Email to Nik</b>, and I’ll get started.</p>
+  <div class="steps"><span>1 · Fill out</span><span>2 · Review</span><span>3 · Send to Nik</span></div>
+</header>
+
+<main>
+<form id="f" novalidate>
+
+  <div class="card">
+    <h2><span class="n">1</span>Your Contact Info</h2>
+    <p class="hint">So I can send your song and reach you with any questions.</p>
+    <div class="grid">
+      <div><label for="name">Your full name <span class="req">*</span></label><input id="name" data-k="Name" required autocomplete="name"><div class="err">Please add your name.</div></div>
+      <div><label for="email">Email <span class="req">*</span> <small>(where your song goes)</small></label><input id="email" type="email" data-k="Email" required autocomplete="email"><div class="err">Please add a valid email.</div></div>
+      <div><label for="phone">Phone number</label><input id="phone" type="tel" data-k="Phone" autocomplete="tel"></div>
+      <div><label for="contact">Best way to reach you</label>
+        <select id="contact" data-k="Best way to reach me"><option>Email</option><option>Text message</option><option>Phone call</option></select></div>
+      <div class="full"><label for="order">Name or email used at checkout <small>(if different)</small></label><input id="order" data-k="Checkout name/email"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>Your Order</h2>
+    <p class="hint">Choose what you purchased so I can match it to your payment.</p>
+    <div class="grid">
+      <div class="full"><label for="pkg">Package <span class="req">*</span></label>
+        <select id="pkg" data-k="Package" required>
+          <option value="">Choose one…</option>
+          <option>Christmas Family Song ($150)</option>
+          <option>Christmas Lyrics Only ($50)</option>
+        </select><div class="err">Please choose your package.</div></div>
+      <div class="full"><label>Add-ons purchased <small>(check all that apply)</small></label>
+        <div class="checks" id="addons">
+          <label><input type="checkbox" value="Rush Delivery 48–72 hrs (+$50)">Rush Delivery (+$50)</label>
+          <label><input type="checkbox" value="Christmas Eve Guarantee (+$75)">Christmas Eve Guarantee (+$75)</label>
+          <label><input type="checkbox" value="Additional Song (+$125)">Additional Song (+$125)</label>
+          <label><input type="checkbox" value="Extra Verse (+$35)">Extra Verse (+$35)</label>
+          <label><input type="checkbox" value="Extra Revision (+$25)">Extra Revision (+$25)</label>
+          <label><input type="checkbox" value="Photo Lyric Video (+$45)">Photo Lyric Video (+$45)</label>
+          <label><input type="checkbox" value="Instrumental / Sing-Along (+$25)">Instrumental / Sing-Along (+$25)</label>
+          <label><input type="checkbox" value="Male Vocal or Duet (+$40)">Male Vocal or Duet (+$40)</label>
+          <label><input type="checkbox" value="Keepsake Lyric Print (+$15)">Keepsake Lyric Print (+$15)</label>
+          <label><input type="checkbox" value="Release Rights (+$150)">Release Rights (+$150)</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span>Phone Call or No Call?</h2>
+    <p class="hint">Totally your choice — most families skip the call.</p>
+    <div class="grid">
+      <div class="full"><label for="call">Would you like a quick call with Nik?</label>
+        <select id="call" data-k="Phone call">
+          <option>No call — I’d rather share everything in writing</option>
+          <option>Only if Nik has questions</option>
+          <option>Yes — I’d love a quick 15-minute call</option>
+        </select></div>
+      <div><label for="calltime">If we talk, best time</label>
+        <select id="calltime" data-k="Best call time"><option>Any time</option><option>Morning (9am–12pm)</option><option>Afternoon (12–5pm)</option><option>Evening (5–8pm)</option><option>Weekends only</option></select></div>
+      <div><label for="tz">Your time zone</label>
+        <select id="tz" data-k="Time zone"><option>Eastern</option><option>Central</option><option>Mountain</option><option>Pacific</option><option>Alaska / Hawaii</option><option>Outside the U.S.</option></select></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">4</span>Who Is the Song For?</h2>
+    <div class="grid">
+      <div><label for="for">The song is mainly about <span class="req">*</span></label>
+        <select id="for" data-k="Song is about" required>
+          <option value="">Choose one…</option>
+          <option>The whole family</option><option>Grandma</option><option>Grandpa</option><option>Grandma &amp; Grandpa</option><option>Mom</option><option>Dad</option><option>My wife</option><option>My husband</option><option>The kids / grandkids</option><option>A loved one in memory</option><option>Other (I’ll explain below)</option>
+        </select><div class="err">Please choose who it’s for.</div></div>
+      <div><label for="from">Who is the song from?</label>
+        <select id="from" data-k="Song is from">
+          <option>Me</option><option>Me &amp; my spouse</option><option>The kids / grandkids</option><option>The whole family</option><option>Other</option>
+        </select></div>
+      <div class="full"><label for="names">Names to include <span class="req">*</span> <small>(+ relationship and how to pronounce if unusual)</small></label>
+        <textarea id="names" data-k="Names to include" required placeholder="Example: Grandma Ruth (“Ma Ruth”), Grandpa Lou, grandkids Jaylen (JAY-lin), Aria & baby Noah, dog Biscuit"></textarea><div class="err">Please add at least one name.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">5</span>Your Family’s Story</h2>
+    <p class="hint">The more details, the more personal your song. Short notes are fine!</p>
+    <div class="grid">
+      <div class="full"><label for="memories">Favorite memories, traditions or inside jokes</label>
+        <textarea id="memories" data-k="Memories / traditions / inside jokes" placeholder="Example: Grandma’s sweet potato pie, matching pajamas every Christmas Eve, Grandpa falls asleep before the gifts…"></textarea></div>
+      <div class="full"><label for="year">What happened this year? <small>(new baby, wedding, new home, graduation, healing…)</small></label>
+        <textarea id="year" data-k="This year’s highlights" style="min-height:80px"></textarea></div>
+      <div class="full"><label for="must">Words or phrases you MUST include</label>
+        <input id="must" data-k="Must include"></div>
+      <div class="full"><label for="avoid">Anything to avoid?</label>
+        <input id="avoid" data-k="Please avoid" placeholder="Topics, names, or memories to leave out"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">6</span>The Sound</h2>
+    <div class="grid">
+      <div><label for="style">Music style</label>
+        <select id="style" data-k="Music style">
+          <option>Nik’s choice — surprise me</option><option>Classic Christmas (jazzy, timeless)</option><option>R&amp;B / Soul</option><option>Gospel</option><option>Pop</option><option>Country</option><option>Acoustic &amp; soft</option><option>Kids’ sing-along</option><option>Hip-hop / Clean rap verse</option>
+        </select></div>
+      <div><label for="mood">Mood</label>
+        <select id="mood" data-k="Mood">
+          <option>Heartfelt &amp; sentimental</option><option>Fun &amp; upbeat</option><option>Funny</option><option>Mix of funny and heartfelt</option><option>Uplifting / faith-filled</option>
+        </select></div>
+      <div><label for="tempo">Tempo</label>
+        <select id="tempo" data-k="Tempo"><option>Nik’s choice</option><option>Slow</option><option>Medium</option><option>Upbeat / danceable</option></select></div>
+      <div><label for="voice">Vocals</label>
+        <select id="voice" data-k="Vocals"><option>Alisha Inari, female AI vocal (included)</option><option>Male AI vocal (add-on)</option><option>AI duet (add-on)</option></select></div>
+      <div class="full"><label for="ref">Songs or artists you love <small>(optional, for the vibe)</small></label>
+        <input id="ref" data-k="Reference songs/artists" placeholder="Example: “This Christmas” by Donny Hathaway"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">7</span>Delivery</h2>
+    <div class="grid">
+      <div><label for="needby">I need the song by</label><input id="needby" type="date" data-k="Needed by"></div>
+      <div><label for="reveal">How will you share it?</label>
+        <select id="reveal" data-k="How it will be shared">
+          <option>Christmas morning surprise</option><option>Christmas dinner / family gathering</option><option>As a gift (card, frame, etc.)</option><option>Video call with family far away</option><option>Posting on social media</option><option>Not sure yet</option>
+        </select></div>
+      <div><label for="photos">Photo Lyric Video add-on?</label>
+        <select id="photos" data-k="Photos for lyric video"><option>Not ordered</option><option>Yes — I’ll email 10–20 photos</option></select></div>
+      <div><label for="share">May Nik share your song as a sample?</label>
+        <select id="share" data-k="OK to share as sample"><option>Yes, with first names only</option><option>Yes, audio only (no names in the post)</option><option>No, please keep it private</option></select></div>
+      <div class="full"><label for="extra">Anything else I should know?</label><textarea id="extra" data-k="Anything else" style="min-height:80px"></textarea></div>
+    </div>
+    <div class="note">Songs are written by Nik the Lyricist and sung by her featured AI artist, Alisha Inari. All songs are clean and family-friendly. You get 1 free lyric revision before recording; changes after recording are +$25 each.</div>
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="btn gold">Review My Answers
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <p id="formerr" class="err" style="font-size:15px">A few required fields need your attention above.</p>
+</form>
+
+<div class="card" id="review" style="margin-top:20px">
+  <h2><span class="n">✓</span>Send It to Nik</h2>
+  <p class="hint">Here’s everything you entered. Send it to Nik one of these ways:</p>
+  <textarea id="summary" readonly aria-label="Your song details"></textarea>
+  <div class="actions">
+    <button type="button" class="btn gold" id="copy">Copy My Answers</button>
+    <a class="btn plum" id="mail" href="#">Email to Nik</a>
+    <button type="button" class="btn outline" id="edit">Edit Answers</button>
+  </div>
+  <div class="toast" id="toast" role="status">Copied! Now paste it into an email or text to Nik.</div>
+  <ol class="send-steps">
+    <li><b>Email to Nik</b> opens your email app with everything filled in — just hit Send.</li>
+    <li>Or tap <b>Copy</b> and paste into an email to <a href="mailto:requests@jingleswithnik.com">requests@jingleswithnik.com</a>.</li>
+    <li>You’ll get a confirmation from Nik within 24 hours.</li>
+  </ol>
+</div>
+</main>
+
+<footer>Jingles With Nik · by Nik the Lyricist · <a href="https://jingleswithnik.com">JinglesWithNik.com</a></footer>
+
+<script>
+  const NIK_EMAIL = "requests@jingleswithnik.com";
+  const f = document.getElementById('f');
+  const review = document.getElementById('review');
+  const summary = document.getElementById('summary');
+
+  function build(){
+    const lines = ["CHRISTMAS FAMILY SONG — ORDER DETAILS", "Submitted: " + new Date().toLocaleString(), ""];
+    let section = "";
+    f.querySelectorAll('.card').forEach(card => {
+      const title = card.querySelector('h2').textContent.replace(/^\d+/, '').trim();
+      lines.push("— " + title.toUpperCase() + " —");
+      card.querySelectorAll('[data-k]').forEach(el => {
+        const v = (el.value || "").trim();
+        lines.push(el.dataset.k + ": " + (v || "—"));
+        if (el.id === 'pkg') {
+          const adds = [...document.querySelectorAll('#addons input:checked')].map(c => c.value);
+          lines.push("Add-ons: " + (adds.length ? adds.join(", ") : "None"));
+        }
+      });
+      lines.push("");
+    });
+    return lines.join("\n");
+  }
+
+  function validate(){
+    let ok = true;
+    f.querySelectorAll('[required]').forEach(el => {
+      let bad = !el.value.trim();
+      if (el.type === 'email' && !bad) bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+      el.classList.toggle('invalid', bad);
+      if (bad) ok = false;
+    });
+    document.getElementById('formerr').style.display = ok ? 'none' : 'block';
+    if (!ok) f.querySelector('.invalid').focus();
+    return ok;
+  }
+
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!validate()) return;
+    const text = build();
+    summary.value = text;
+    const name = document.getElementById('name').value.trim();
+    const subject = "Christmas Song Details — " + name;
+    document.getElementById('mail').href = "mailto:" + NIK_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+    review.style.display = 'block';
+    review.scrollIntoView({behavior:'smooth'});
+  });
+
+  f.querySelectorAll('[required]').forEach(el => el.addEventListener('input', () => el.classList.remove('invalid')));
+  f.querySelectorAll('select[required]').forEach(el => el.addEventListener('change', () => el.classList.remove('invalid')));
+
+  document.getElementById('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(summary.value); }
+    catch (e) { summary.select(); document.execCommand('copy'); }
+    const t = document.getElementById('toast'); t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 4000);
+  });
+
+  document.getElementById('edit').addEventListener('click', () => {
+    review.style.display = 'none';
+    f.scrollIntoView({behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
